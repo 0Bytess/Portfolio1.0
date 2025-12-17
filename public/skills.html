@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    /* Page background image (place `floor.jpg` in `public/`) */
+    .home {
+      background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.05)), url('/codebg.jpg');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+    }
+
+    .home .home-content {
+      background-color: rgba(0,0,0,0.55);
+      padding: 2rem;
+      border-radius: 12px;
+    }
+  </style>
+  <title>Skills - J0$h Portfolio</title>
+</head>
+
+<body>
+  <header>
+    <a href="/" class="logo"><img src="/anonymous.png" alt="Logo"></a>
+
+    <nav>
+      <a href="/" > Home</a>
+      <a href="/services.html" >Services</a>
+      <a href="/skills.html" class="active">Skills</a>
+      <a href="/education.html" >Education</a>
+      <a href="/experience.html" >Experience</a>
+      <a href="/contact.html" >Contact</a>
+    </nav>
+  </header>
+
+  <section class="home">
+    <div class="home-content">
+      <h1>Skills</h1>
+      <p class="read-the-docs" style="margin-top:1.6rem; font-size:1.6rem;">A short list of technologies and competencies, styled to match the site.</p>
+
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.5rem;">
+        <div style="background:#0f0f0f;border:2px solid #b74b4b;border-radius:1rem;padding:1.6rem;min-width:220px;flex:1;">
+          <h3 style="color:#fff;margin-bottom:0.6rem;">Frontend</h3>
+          <p style="color:#ddd;font-size:1.4rem;">React, Vite, HTML, CSS, Tailwind</p>
+        </div>
+
+        <div style="background:#0f0f0f;border:2px solid #b74b4b;border-radius:1rem;padding:1.6rem;min-width:220px;flex:1;">
+          <h3 style="color:#fff;margin-bottom:0.6rem;">Backend</h3>
+          <p style="color:#ddd;font-size:1.4rem;">Node.js, Express, Databases</p>
+        </div>
+
+        <div style="background:#0f0f0f;border:2px solid #b74b4b;border-radius:1rem;padding:1.6rem;min-width:220px;flex:1;">
+          <h3 style="color:#fff;margin-bottom:0.6rem;">Tools</h3>
+          <p style="color:#ddd;font-size:1.4rem;">Git, Docker, CI/CD</p>
+        </div>
+      </div>
+
+      <!-- BUTTON (your design stays the same) -->
+<a href="javascript:void(0);"
+   class="btn"
+   style="margin-top:2.5rem;"
+   onclick="showNotification()">
+   View Projects
+</a>
+
+<!-- POPUP NOTIFICATION -->
+<div id="notification">
+  <strong>Note</strong>
+  <p>I have many projects stored locally on my hard drive because I can’t currently afford cloud storage.</p>
+  <span class="close" onclick="hideNotification()">×</span>
+</div>
+
+<!-- STYLES (does NOT affect your button) -->
+<style>
+#notification {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #111827;
+  color: #fff;
+  padding: 16px 20px;
+  width: 320px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  font-family: system-ui, sans-serif;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+  z-index: 9999;
+}
+
+#notification.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#notification strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #a5b4fc;
+}
+
+#notification p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+#notification .close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #9ca3af;
+}
+
+#notification .close:hover {
+  color: #fff;
+}
+</style>
+
+<!-- SCRIPT -->
+<script>
+let timer;
+
+function showNotification() {
+  const note = document.getElementById("notification");
+  note.classList.add("show");
+
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    hideNotification();
+  }, 6000);
+}
+
+function hideNotification() {
+  document.getElementById("notification").classList.remove("show");
+}
+</script>
+
+    </div>
+  </section>
+  <script src="/transition.js"></script>
+
+  </body>
+
+  </html>

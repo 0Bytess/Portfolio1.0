@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <title>J0$h Portfolio</title>
+</head>
+<body>
+    <header>
+        <a href="/" class="logo"><img src="/anonymous.png" alt="Logo"></a>
+
+        <nav>
+            <a href="/" class="active"> Home</a>
+            <a href="/services.html">Services</a>
+            <a href="/skills.html">Skills</a>
+            <a href="/education.html">Education</a>
+            <a href="/experience.html">Experience</a>
+               <a href="/contact.html">Contact</a>
+        </nav>
+    </header>
+    <section class="home">
+        <div class="home-img">
+            <img src="main.jpg" alt="">
+        </div>
+        <div class="home-content">
+            <h1>Hi, It's <span>J0$h</span></h1>
+            <h3 class="typing-text">I'm a <span></span></h3>
+            <p>I am a developer with a strong focus on building high-quality solutions, and I maintain a comprehensive portfolio on my website that showcases my skills, experience, and completed projects.</p>
+                        <div class="social-icons">
+                               
+                                <a href="https://github.com/0Bytess" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                                <a href="https://twitter.com/yourprofile" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="https://instagram.com/loyolakyot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+
+                                <a href="https://facebook.com/joshua.loyola.277066" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="mailto:joshua.loyola@ul.edu.ph"><i class="fa-regular fa-envelope"></i></a>
+                                <a href="tel:09171642003"><i class="fa-solid fa-phone"></i></a>
+                                <a href="https://discord.gg/hoelykarma2k" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                                <!-- removed duplicate instagram & twitter here (icons already exist above) -->
+                        </div>
+
+            
+<!-- EMAILJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<!-- HIRE ME BUTTON -->
+<a href="javascript:void(0);" class="btn" onclick="openHirePopup()">
+  Hire Me
+</a>
+
+<!-- POPUP FORM -->
+<div id="hirePopup" class="popup-overlay">
+  <div class="popup-box">
+    <h2>Hire Me</h2>
+
+    <form id="hireForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="address" placeholder="Address" required>
+      <input type="tel" name="contact" placeholder="Contact Number" required>
+      <input type="date" name="date" required>
+      <textarea name="message" placeholder="Message" rows="4" required></textarea>
+
+      <div class="actions">
+        <button type="button" class="btn" onclick="closeHirePopup()">Cancel</button>
+        <button type="submit" class="btn primary">Send</button>
+      </div>
+    </form>
+
+    <span class="close" onclick="closeHirePopup()">×</span>
+  </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div id="successPopup">
+  🎉  
+  <h2>Thank You!</h2>
+  <p>Thank you for hiring me! I will do my best to deliver excellent results.</p>
+</div>
+
+<!-- STYLES -->
+<style>
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #fff;
+  width: 90%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 12px;
+  position: relative;
+  font-family: system-ui, sans-serif;
+}
+
+.popup-box input,
+.popup-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.popup-box .close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* SUCCESS POPUP */
+#successPopup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  z-index: 10000;
+}
+
+#successPopup h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+#successPopup p {
+  font-size: 16px;
+  max-width: 400px;
+}
+
+/* Optional primary button */
+.btn.primary {
+  background: #4f46e5;
+  color: #fff;
+}
+</style>
+
+<!-- CONFETTI -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<!-- SCRIPT -->
+<script>
+(function(){
+  emailjs.init("5V7l2HfDZuUxBZjOS"); // ✅ Your Public Key
+})();
+
+function openHirePopup() {
+  document.getElementById("hirePopup").style.display = "flex";
+}
+
+function closeHirePopup() {
+  document.getElementById("hirePopup").style.display = "none";
+}
+
+document.getElementById("hireForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_ex1rgjg",      // ✅ Your Service ID
+    "template_u7rz3j8",     // ✅ Your Template ID
+    this
+  ).then(() => {
+    closeHirePopup();
+    showSuccess();
+  }, (error) => {
+    alert("Failed to send. Please try again.");
+    console.error(error);
+  });
+});
+
+function showSuccess() {
+  document.getElementById("successPopup").style.display = "flex";
+
+  confetti({
+    particleCount: 200,
+    spread: 70,
+    origin: { y: 0.6 }
+  });
+
+  setTimeout(() => {
+    document.getElementById("successPopup").style.display = "none";
+  }, 5000);
+}
+</script>
+
+
+                        
+        </div>
+    </section>
+    <script src="/transition.js"></script>
+</body>
+</html>
